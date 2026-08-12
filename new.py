@@ -1,21 +1,20 @@
-"""Cree un nouveau fichier de contenu a partir d'un existant.
+"""Scaffold a new content file from an existing one.
 
-    python new.py lucas-11-en                  part de maddy-09-en.json
-    python new.py lucas-11-zh --from maddy-09-zh
+    python3 new.py lucas-11-en                  starts from maddy-09-en.json
+    python3 new.py lucas-11-zh --from maddy-09-zh
 
-Copie la structure et remplace les champs d'identite par des marqueurs A_REMPLIR,
-pour qu'aucune information de l'eleve precedent ne traine dans le nouveau plan.
-Le contenu pedagogique est conserve: il sert de point de depart a reecrire.
+Copies the structure and blanks out the identity fields with TO_FILL markers,
+so no trace of the previous student survives into the new plan. The teaching
+content is kept on purpose: it is the starting point you rewrite.
 """
 import json, pathlib, sys
 
 sys.stdout.reconfigure(encoding="utf-8")
-HERE = pathlib.Path(__file__).parent
-CONTENT = HERE / "content"
+CONTENT = pathlib.Path(__file__).parent / "content"
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 if not args:
-    sys.exit('Usage: python new.py nom-du-nouveau-plan [--from modele]')
+    sys.exit("Usage: python3 new.py new-plan-name [--from source-plan]")
 name = args[0]
 source = args[1] if "--from" in sys.argv and len(args) > 1 else (
     "maddy-09-zh" if name.endswith("-zh") else "maddy-09-en")
@@ -23,29 +22,29 @@ source = args[1] if "--from" in sys.argv and len(args) > 1 else (
 src = CONTENT / f"{source}.json"
 dst = CONTENT / f"{name}.json"
 if not src.exists():
-    sys.exit(f"Modele introuvable: {src.name}")
+    sys.exit(f"Source plan not found: {src.name}")
 if dst.exists():
-    sys.exit(f"{dst.name} existe deja. Choisis un autre nom.")
+    sys.exit(f"{dst.name} already exists. Pick another name.")
 
 d = json.loads(src.read_text(encoding="utf-8"))
 
-# on vide ce qui identifie l'eleve et la periode, on garde la structure
-d["student"] = "A_REMPLIR nom de l'eleve"
-d["plan_label"] = "A_REMPLIR periode"
-d["cover"]["watermark"] = "A_R"
-d["cover"]["name"] = "A_REMPLIR"
-d["cover"]["title"] = "A_REMPLIR titre du plan"
+# clear whatever identifies the student and the period, keep the structure
+d["student"] = "TO_FILL student name"
+d["plan_label"] = "TO_FILL period"
+d["cover"]["watermark"] = "TBD"
+d["cover"]["name"] = "TO_FILL"
+d["cover"]["title"] = "TO_FILL plan title"
 for w in d["weeks"]:
-    w["dates"] = "A_REMPLIR dates"
+    w["dates"] = "TO_FILL dates"
 
 dst.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
 
 n_days = sum(len(w["days"]) for w in d["weeks"])
-print(f"Cree: content/{dst.name}  (copie de {source})")
-print(f"Structure reprise: {len(d['weeks'])} semaines, {n_days} jours, "
-      f"{len(d.get('vocab', []))} pages de vocabulaire\n")
-print("A faire, dans cet ordre:")
-print("  1. Chercher A_REMPLIR dans le fichier et remplacer")
-print("  2. Reecrire les textes des taches et du vocabulaire")
-print(f"  3. python build.py {name}")
-print(f"  4. python check.py {name}")
+print(f"Created: content/{dst.name}  (copy of {source})")
+print(f"Structure kept: {len(d['weeks'])} weeks, {n_days} days, "
+      f"{len(d.get('vocab', []))} vocabulary pages\n")
+print("Next, in this order:")
+print("  1. Search for TO_FILL in the file and replace every occurrence")
+print("  2. Rewrite the task texts and the vocabulary")
+print(f"  3. python3 build.py {name}")
+print(f"  4. python3 check.py {name}")

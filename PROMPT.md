@@ -1,57 +1,71 @@
-# Prompt à copier dans Claude pour un nouvel élève
+# Prompt to hand Claude for a new student
 
-Un seul message, une seule réponse. Attache `content/maddy-09-en.json` à la
-conversation, ou mets-le dans le knowledge d'un Project une fois pour toutes.
+One message, one reply. Attach `content/maddy-09-en.json` to the conversation,
+or drop it into a Project's knowledge once and for all.
 
-Remplace ce qui est entre crochets, puis envoie.
+Sonnet is the right model here. The structure is fixed, there is nothing to
+reason about, only prose to write.
 
----
-
-Tu produis le contenu d'un plan mensuel pour un élève, au format JSON strict,
-avec exactement la même structure et les mêmes noms de champs que le fichier
-d'exemple joint. Ne produis que le JSON, sans commentaire, sans préambule,
-sans bloc de code autour.
-
-Élève : [Prénom Nom]
-Mois : [Novembre 2026]
-Langue : [en]
-Pistes quotidiennes : [Vocabulary, TOEFL, Applications]
-Minutes par piste : [10]
-Nombre de semaines : [4]
-Jours couverts : [du lundi 2 au vendredi 27 novembre]
-
-Diagnostic de départ : [ce que l'élève maîtrise, ce qui bloque]
-Objectif du mois : [le résultat visé, chiffré si possible]
-Ce qui vient du mois précédent : [3 points pour la colonne récap]
-Vocabulaire : [30 mots, 3 sets de 10, thème si pertinent]
-
-Contraintes de format à respecter :
-- `lang` vaut "en" ou "zh", rien d'autre
-- `intro.cards` contient exactement 3 entrées, `intro.recap` exactement 3
-- `cover.stats` contient 3 entrées, chaque `label_lines` fait au maximum
-  2 lignes courtes
-- chaque journée a de 1 à 5 pistes, jamais plus
-- chaque `gloss` de vocabulaire fait moins de 95 caractères, il doit tenir
-  sur une ligne
-- `dur` s'écrit comme dans l'exemple, par exemple "10 min"
-- `vocab[].note` peut être une chaîne vide sur les pages sans note
+Replace what sits between brackets, then send.
 
 ---
 
-## Après avoir reçu la réponse
+Produce the content of a monthly study plan for a student, as strict JSON,
+with exactly the same structure and the same field names as the attached
+example file. Return the JSON only, with no commentary, no preamble, and no
+code fence around it.
 
-1. Enregistrer le JSON dans `content/`, par exemple
-   `content/tom-11-en.json`. Le nom du fichier n'a aucune importance pour le
-   rendu, il sert juste à retrouver le plan.
-2. Valider, construire, contrôler :
+Student: [First Last]
+Month: [November 2026]
+Language: [en]
+Daily tracks: [Vocabulary, TOEFL, Applications]
+Minutes per track: [10]
+Number of weeks: [4]
+Days covered: [Monday 2 to Friday 27 November]
+
+Starting diagnosis: [what the student handles well, what blocks them]
+Goal for the month: [the target outcome, with numbers where possible]
+Carried over from last month: [3 points for the recap column]
+Vocabulary: [30 words, 3 sets of 10, theme if relevant]
+
+Format constraints to respect:
+- `lang` is either "en" or "zh", nothing else
+- `intro.cards` holds exactly 3 entries, `intro.recap` exactly 3
+- `cover.stats` holds 3 entries, each `label_lines` is at most 2 short lines
+- each day holds 1 to 5 tracks, never more
+- each vocabulary `gloss` stays under 95 characters, it has to fit on one line
+- `dur` is written like the example, for instance "10 min"
+- `vocab[].note` may be an empty string on pages without a note
+
+---
+
+## Once you have the reply
+
+1. Save the JSON under `content/`, for example `content/tom-11-en.json`. The
+   filename has no effect on the output, it only helps you find the plan later.
+2. Validate, build, check:
 
 ```
-python validate.py tom-11-en
-python build.py tom-11-en
-python check.py tom-11-en
+python3 validate.py tom-11-en
+python3 build.py tom-11-en
+python3 check.py tom-11-en
 ```
 
-Sur macOS, `python3` au lieu de `python`.
+`validate.py` names the missing field with its exact path. If it complains,
+send the message back to Claude as is and it fixes it in one turn.
 
-`validate.py` dit quel champ manque, avec son chemin exact. S'il y a une
-erreur, on renvoie le message à Claude tel quel, il corrige en un tour.
+## Cheaper variant, for a plan close to an existing one
+
+A full plan is around 250 lines of JSON. That is a lot of output tokens and it
+risks being truncated near the end, which yields invalid JSON.
+
+The cover, the method page and often the vocabulary barely change between
+students: same programme, same tracks. What really changes is the `weeks`
+array. So copy an existing file, and ask for that array alone:
+
+> Here is a student's plan as JSON. Produce the `weeks` array only, for a new
+> student: [name, level, goal, weaknesses, number of weeks]. Same structure,
+> same tracks, same tone, same durations. Return the array only, no preamble.
+
+Then paste it over the old `weeks` block and adjust the name and month by hand.
+Three times fewer tokens and no truncation risk.

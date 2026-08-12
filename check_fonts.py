@@ -1,44 +1,61 @@
-"""Verifie quelles polices Chromium trouve reellement sur cette machine.
+"""Reports which fonts Chromium will actually use on this machine.
 
-A lancer avant le premier build sur un nouvel ordinateur. Deux machines qui
-resolvent les memes polices produisent des PDF identiques. Sinon la mise en
-page reste correcte mais les retours a la ligne bougent.
+Run it before the first build on a new computer. Text width decides line
+breaks, and line breaks decide block heights, so a different font means a
+different layout even though nothing else changed.
 
-Methode: on mesure la largeur d'une chaine test avec la police demandee et un
-repli connu, puis sans elle. Si la largeur ne change pas, la police est absente.
-document.fonts.check ne sert a rien ici, il renvoie vrai meme pour une police
-inexistante.
+Method: measure a test string with the requested font plus a known fallback,
+then with the fallback alone. If the width does not move, the font is missing.
+document.fonts.check is useless here, it returns true even for fonts that do
+not exist.
 
-    python check_fonts.py
+    python3 check_fonts.py
 """
 import sys
 from playwright.sync_api import sync_playwright
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+# Order matches style.css: the first font found is the one Chromium uses.
+# "ok" lists the fonts the template was calibrated for. Carlito and Calibri
+# share metrics, so either produces identical line breaks.
 STACKS = {
-    "texte courant": ["Carlito", "Calibri", "Helvetica Neue", "Arial"],
-    "titres":        ["Verdana", "DejaVu Sans", "Helvetica Neue", "Arial"],
-    "chinois":       ["Noto Sans SC", "PingFang SC", "Microsoft YaHei", "SimSun"],
+    "body text": {
+        "stack": ["Carlito", "Calibri", "Helvetica Neue", "Arial"],
+        "ok": {"Carlito", "Calibri"},
+        # Carlito and Calibri are metric clones: either one breaks lines the
+        # same way, so there is nothing to report when one stands in for the
+        # other.
+        "interchangeable": True,
+        "fix": "install Carlito: https://fonts.google.com/specimen/Carlito",
+    },
+    "headings": {
+        "stack": ["Verdana", "DejaVu Sans", "Helvetica Neue", "Arial"],
+        "ok": {"Verdana", "DejaVu Sans"},
+        "fix": "Verdana ships with macOS and Windows, check your font setup",
+    },
+    "chinese": {
+        "stack": ["Noto Sans SC", "PingFang SC", "Microsoft YaHei", "SimSun"],
+        "ok": {"Noto Sans SC", "PingFang SC", "Microsoft YaHei"},
+        "fix": "install Noto Sans SC: "
+               "https://fonts.google.com/noto/specimen/Noto+Sans+SC",
+    },
 }
-REFERENCE = {"texte courant": "Calibri", "titres": "Verdana",
-             "chinois": "Microsoft YaHei"}
 
 PROBE = """(name) => {
-  const sample = /[\\u4e00-\\u9fff]/.test(name) ? name : 'mmmmmwwwwwlliIWWM1234';
   const span = document.createElement('span');
   span.textContent = 'mmmmmwwwwwlliIWWM1234 \\u4e2d\\u6587\\u6d4b\\u8bd5';
-  span.style.cssText = 'position:absolute;left:-9999px;font-size:120px;white-space:nowrap';
+  span.style.cssText =
+    'position:absolute;left:-9999px;font-size:120px;white-space:nowrap';
   document.body.appendChild(span);
-  const widths = [];
-  for (const base of ['monospace', 'serif']) {
+  const moved = ['monospace', 'serif'].map(base => {
     span.style.fontFamily = base;
     const before = span.offsetWidth;
     span.style.fontFamily = `"${name}", ${base}`;
-    widths.push(span.offsetWidth !== before);
-  }
+    return span.offsetWidth !== before;
+  });
   span.remove();
-  return widths.some(Boolean);
+  return moved.some(Boolean);
 }"""
 
 with sync_playwright() as p:
@@ -46,31 +63,40 @@ with sync_playwright() as p:
     page = browser.new_page()
     page.set_content("<body></body>")
     seen = {}
-    for names in STACKS.values():
-        for n in names:
-            seen.setdefault(n, page.evaluate(PROBE, n))
+    for cfg in STACKS.values():
+        for name in cfg["stack"]:
+            seen.setdefault(name, page.evaluate(PROBE, name))
     browser.close()
 
-print("Polices vues par Chromium sur cette machine\n")
-warnings = []
-for label, names in STACKS.items():
-    used = next((n for n in names if seen[n]), None)
-    ref = REFERENCE[label]
-    print(f"  {label}  (reference du gabarit: {ref})")
-    for n in names:
-        star = "   <- utilisee ici" if n == used else ""
-        print(f"     {'trouvee' if seen[n] else 'absente':8} {n}{star}")
-    if used is None:
-        warnings.append(f"{label}: aucune police de la pile presente")
-    elif used != ref and not (used in ("Carlito", "Calibri")
-                              and ref in ("Carlito", "Calibri")):
-        warnings.append(f"{label}: {used} au lieu de {ref}, "
-                        f"les retours a la ligne differeront")
+print("Fonts Chromium can see on this machine\n")
+problems, notes = [], []
+
+for label, cfg in STACKS.items():
+    used = next((n for n in cfg["stack"] if seen[n]), None)
+    print(f"  {label}")
+    for name in cfg["stack"]:
+        state = "found  " if seen[name] else "missing"
+        arrow = "   <- will be used" if name == used else ""
+        print(f"     {state} {name}{arrow}")
     print()
 
-if warnings:
-    print("A savoir:")
-    for w in warnings:
-        print("  -", w)
+    if used is None:
+        problems.append(f"{label}: no font from the stack is installed. "
+                        f"{cfg['fix']}")
+    elif used not in cfg["ok"]:
+        problems.append(f"{label}: falling back to {used}, which the template "
+                        f"was not calibrated for. Line breaks will differ. "
+                        f"{cfg['fix']}")
+    elif used != cfg["stack"][0] and not cfg.get("interchangeable"):
+        notes.append(f"{label}: using {used}. Fine, but another machine using "
+                     f"{cfg['stack'][0]} may break lines differently.")
+
+for n in notes:
+    print("note:", n)
+if problems:
+    print()
+    for p_ in problems:
+        print("PROBLEM:", p_)
     sys.exit(1)
-print("Piles identiques a la machine de reference. Sorties comparables.")
+if not notes:
+    print("All stacks resolve to a calibrated font.")

@@ -1,10 +1,10 @@
-"""Genere le PDF d'un plan a partir d'un fichier de contenu JSON.
+"""Build the PDF of a plan from its JSON content file.
 
-    python build.py maddy-09-en
-    python build.py                 -> construit tous les content/*.json
+    python3 build.py maddy-09-en
+    python3 build.py                -> builds every content/*.json
 
-Le visuel vient de template/. Le contenu vient de content/. On ne touche
-jamais au template pour changer d'eleve ou de mois.
+The layout comes from template/. The content comes from content/. You never
+touch the template to change student or month.
 """
 import json, pathlib, shutil, sys
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -18,24 +18,24 @@ OUT = HERE / "out"
 
 
 def load(name):
-    """Charge et valide. On refuse de construire un contenu incomplet: mieux
-    vaut un message clair qu'une page vide dans le PDF."""
+    """Load and validate. Incomplete content is refused: a clear message beats
+    a blank area in the PDF that nobody notices."""
     path = CONTENT / f"{name}.json"
     if not path.exists():
-        sys.exit(f"Fichier introuvable: {path}")
+        sys.exit(f"File not found: {path}")
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
-        sys.exit(f"{name}.json : JSON invalide ligne {e.lineno}, "
-                 f"colonne {e.colno} ({e.msg})")
+        sys.exit(f"{name}.json : invalid JSON at line {e.lineno}, "
+                 f"column {e.colno} ({e.msg})")
     errs, warns = check(data)
     for w in warns:
-        print(f"  avis   {w}")
+        print(f"  note   {w}")
     if errs:
         for e in errs:
-            print(f"  ERREUR {e}")
-        sys.exit(f"{name}.json : {len(errs)} erreur(s), rien n'a ete construit. "
-                 f"Lance 'python validate.py {name}' pour le detail.")
+            print(f"  ERROR  {e}")
+        sys.exit(f"{name}.json : {len(errs)} error(s), nothing was built. "
+                 f"Run 'python3 validate.py {name}' for the detail.")
     return data
 
 
@@ -46,7 +46,7 @@ def render_html(name):
                       trim_blocks=True, lstrip_blocks=True)
     html = env.get_template("base.html").render(**data)
     OUT.mkdir(exist_ok=True)
-    # le CSS est charge en relatif, il doit etre a cote du HTML
+    # the CSS is linked relatively, so it must sit next to the HTML
     shutil.copy(TPL / "style.css", OUT / "style.css")
     path = OUT / f"{name}.html"
     path.write_text(html, encoding="utf-8")
@@ -76,6 +76,6 @@ def build(name):
 if __name__ == "__main__":
     names = sys.argv[1:] or sorted(p.stem for p in CONTENT.glob("*.json"))
     if not names:
-        sys.exit("Aucun fichier dans content/")
+        sys.exit("No file in content/")
     for n in names:
         build(n)
