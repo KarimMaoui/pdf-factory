@@ -28,14 +28,44 @@ Goal for the month: [the target outcome, with numbers where possible]
 Carried over from last month: [3 points for the recap column]
 Vocabulary: [30 words, 3 sets of 10, theme if relevant]
 
+Field names are a fixed contract. Use these exactly, add nothing, rename
+nothing:
+
+```
+root     lang, student, plan_label, cover, intro, weeks, vocab
+cover    watermark, name, title, subtitle, stats, footer, ring
+stats[]  value, label_lines
+ring     value, label
+intro    title, cards, recap_title, recap
+cards[]  label, title, text, minutes, unit
+recap[]  label, paras
+weeks[]  label, title, dates, days
+days[]   num, dow, tasks
+tasks[]  track, text, dur
+vocab[]  title, header, note, sets
+sets[]   label, rows
+rows[]   word, pos, gloss
+```
+
 Format constraints to respect:
 - `lang` is either "en" or "zh", nothing else
-- `intro.cards` holds exactly 3 entries, `intro.recap` exactly 3
-- `cover.stats` holds 3 entries, each `label_lines` is at most 2 short lines
+- `intro.cards` holds exactly 3 entries, `intro.recap` exactly 3,
+  `cover.stats` exactly 3
+- each `label_lines` is at most 2 short lines
 - each day holds 1 to 5 tracks, never more
+- the same track keeps the same spelling everywhere, including case
+- `dur` uses one single unit form throughout, written like the example,
+  for instance "10 min"
+- a task `text` stays under 260 characters
 - each vocabulary `gloss` stays under 95 characters, it has to fit on one line
-- `dur` is written like the example, for instance "10 min"
 - `vocab[].note` may be an empty string on pages without a note
+
+Before you reply, check your own output against this list:
+1. no field name outside the contract above, at any level
+2. exactly 3 cards, 3 recap columns, 3 stats
+3. every task has all three of `track`, `text`, `dur`
+4. one spelling per track, one unit form for `dur`
+5. the reply starts with `{` and ends with `}`, nothing before, nothing after
 
 ---
 

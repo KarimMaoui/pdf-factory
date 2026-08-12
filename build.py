@@ -6,10 +6,10 @@
 The layout comes from template/. The content comes from content/. You never
 touch the template to change student or month.
 """
-import json, pathlib, shutil, sys
+import pathlib, shutil, sys
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from playwright.sync_api import sync_playwright
-from validate import check
+from validate import check, read_content
 
 HERE = pathlib.Path(__file__).parent
 TPL = HERE / "template"
@@ -24,10 +24,9 @@ def load(name):
     if not path.exists():
         sys.exit(f"File not found: {path}")
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        sys.exit(f"{name}.json : invalid JSON at line {e.lineno}, "
-                 f"column {e.colno} ({e.msg})")
+        data = read_content(path)
+    except ValueError as e:
+        sys.exit(f"{name}.json : {e}")
     errs, warns = check(data)
     for w in warns:
         print(f"  note   {w}")

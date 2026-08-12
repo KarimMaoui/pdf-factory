@@ -4,6 +4,10 @@ Generates monthly study plans as print-ready PDF. The layout is frozen in
 `template/`, the content lives in `content/`. One JSON file per plan and per
 language. To write a plan for a new student, you never touch the template.
 
+**Making a plan for a new student? Read [USAGE.md](USAGE.md).** It is the
+step-by-step guide, written for someone who does not want to think about any of
+this. The file you are reading is the reference documentation.
+
 Output is 10 pages: cover, method page, five weekly pages, three vocabulary
 reference pages. The page count follows the content, so a shorter plan produces
 fewer pages.
@@ -145,10 +149,37 @@ check.py              checks the PDF: overflow, empty pages, pagination
 check_fonts.py        reports which fonts Chromium will really use
 extract_from_pdf.py   one-shot, used to recover content from the source PDF
 
-PROMPT.md             the prompt to hand Claude when writing a plan
+USAGE.md              step-by-step guide for making a plan, non-technical
+PROMPT.md             the prompt to hand Claude, with the field-name contract
 samples/              two reference PDFs, so you can see the output at a glance
 out/                  build output, regenerated, not tracked
 ```
+
+## Guardrails
+
+The format has to survive months of plans written by an AI, so the checks are
+code, not advice. `validate.py` runs on every build and refuses to produce a
+PDF when the content does not match the template.
+
+It repairs, in place and without asking, the damage a copy-paste out of a chat
+does: a surrounding code fence, curly quotes, duplicated commas, trailing
+commas, a byte order mark. None of that is worth a round trip.
+
+It rejects, with the exact path of the offending field:
+
+- a field name that is not in the contract, at any level, which is how AI drift
+  shows up: `dur` becomes `duration`, or an extra `notes` key appears
+- a missing field, or one holding the wrong type
+- the wrong number of cards, recap columns or cover stats, since those grids
+  have exactly three columns
+- the same track spelled two ways, for instance `GRAMMAR` and `grammar`
+
+And it flags, without blocking: mixed duration units, more tracks than the
+model uses, a gloss too long for its line, a task text long enough to stretch
+its row.
+
+Every message is written to be pasted straight back into the conversation. The
+AI corrects it in one turn.
 
 ## Deliberate differences from the source model
 
