@@ -135,8 +135,8 @@ def check(data):
             if lines is not None and len(lines) > 2:
                 warns.append(f"cover.stats[{i}].label_lines : {len(lines)} "
                              f"lines, the model uses 2 at most")
-        if stats is not None and len(stats) != 3:
-            errs.append(f"cover.stats : {len(stats)} entries, 3 are required")
+        if stats is not None and not 1 <= len(stats) <= 3:
+            errs.append(f"cover.stats : {len(stats)} entries, 1 to 3 allowed")
         ring = need(cov, "ring", "cover", dict)
         if ring is not None:
             keys(ring, "ring", "cover.ring")
@@ -149,16 +149,18 @@ def check(data):
         need(intro, "title", "intro")
         need(intro, "recap_title", "intro")
         cards = need(intro, "cards", "intro", list)
-        if cards is not None and len(cards) != 3:
-            errs.append(f"intro.cards : {len(cards)} cards, 3 are required "
-                        f"(the grid has 3 columns)")
+        # one card per real track. The grid follows the count, so there is no
+        # reason to invent a track just to fill a third column.
+        if cards is not None and not 1 <= len(cards) <= 3:
+            errs.append(f"intro.cards : {len(cards)} cards, 1 to 3 allowed. "
+                        f"Use one card per track the student actually has")
         for i, c in enumerate(cards or []):
             keys(c, "card", f"intro.cards[{i}]")
             for k in ("label", "title", "text", "minutes", "unit"):
                 need(c, k, f"intro.cards[{i}]")
         recap = need(intro, "recap", "intro", list)
-        if recap is not None and len(recap) != 3:
-            errs.append(f"intro.recap : {len(recap)} columns, 3 are required")
+        if recap is not None and not 1 <= len(recap) <= 3:
+            errs.append(f"intro.recap : {len(recap)} columns, 1 to 3 allowed")
         for i, c in enumerate(recap or []):
             keys(c, "recap", f"intro.recap[{i}]")
             need(c, "label", f"intro.recap[{i}]")
@@ -196,6 +198,17 @@ def check(data):
                         warns.append(f"{dat}.tasks[{k}].text : "
                                      f"{len(t['text'])} characters, long "
                                      f"enough to stretch the day row")
+                    # a padded task: a track that does not apply that day was
+                    # kept with nothing in it, or a zero duration. Drop the
+                    # task instead, the layout handles a day with fewer tracks.
+                    if not str(t.get("text", "")).strip():
+                        errs.append(f"{dat}.tasks[{k}] : no text. If that track "
+                                    f"does not apply that day, remove the task "
+                                    f"rather than leaving it empty")
+                    if re.match(r"^0\D", str(t.get("dur", "")).strip()):
+                        errs.append(f"{dat}.tasks[{k}].dur : {t['dur']!r}. A "
+                                    f"zero duration means the track does not "
+                                    f"apply, so remove the task")
 
     vocab = need(data, "vocab", "root", list)
     for i, v in enumerate(vocab or []):
@@ -205,6 +218,31 @@ def check(data):
         need(v, "header", at)
         need(v, "note", at, allow_empty=True)
         sets = need(v, "sets", at, list)
+
+        # Does the page physically fit? Cotes taken from style.css.
+        if isinstance(sets, list) and sets:
+            note = str(v.get("note", "") or "")
+            note_h = 0.0
+            top = 176.0                      # .vocab .body.no-note
+            if note:
+                top = 181.0                  # .vocab .body
+                lines = max(1, -(-len(note) // 105))   # ~105 chars per line
+                note_h = lines * 15.82 + 16.5          # line-height + margin
+            rows = sum(len(s.get("rows", []) or []) for s in sets)
+            h = top + note_h + len(sets) * 18.4 + rows * 20.25 \
+                + (len(sets) - 1) * 10.9
+            if h > 800:
+                over = h - 800
+                per_set = rows / len(sets)
+                fits = int((800 - top - note_h - len(sets) * 18.4
+                            - (len(sets) - 1) * 10.9) // 20.25)
+                errs.append(
+                    f"{at} : {len(sets)} sets of about {per_set:.0f} rows "
+                    f"reaches {h:.0f}pt, which is {over:.0f}pt past the bottom "
+                    f"of the page. Keep at most {fits} rows on this page, for "
+                    f"instance {len(sets)} sets of {fits // len(sets)}, or move "
+                    f"a set to another vocabulary page")
+
         for j, s in enumerate(sets or []):
             sat = f"{at}.sets[{j}]"
             keys(s, "set", sat)

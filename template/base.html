@@ -65,7 +65,8 @@
   <div class="h1">{{ intro.title }}</div>
   <div class="accent"></div>
 
-  <div class="mins">
+  {# la grille suit le nombre de pistes reelles, de 1 a 3 #}
+  <div class="mins cols-{{ intro.cards | length }}">
     {% for c in intro.cards %}
     <div>
       <div class="num">{{ c.minutes }}</div>
@@ -74,7 +75,7 @@
     {% endfor %}
   </div>
 
-  <div class="tcards">
+  <div class="tcards cols-{{ intro.cards | length }}">
     {% for c in intro.cards %}
     <div class="tcard">
       <span class="corner"></span>
@@ -86,7 +87,7 @@
   </div>
 
   <div class="h2">{{ intro.recap_title }}</div>
-  <div class="recap">
+  <div class="recap cols-{{ intro.recap | length }}">
     {% for c in intro.recap %}
     <div class="col">
       <div class="lab">{{ c.label }}</div>

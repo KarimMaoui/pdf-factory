@@ -15,6 +15,11 @@ with exactly the same structure and the same field names as the attached
 example file. Return the JSON only, with no commentary, no preamble, and no
 code fence around it.
 
+What I write between brackets is the specification, not a suggestion. Follow it
+literally. Do not add anything I did not ask for, and if a section does not
+apply to this student, leave it out rather than filling it with something
+plausible.
+
 Student: [First Last]
 Month: [November 2026]
 Language: [en]
@@ -25,8 +30,8 @@ Days covered: [Monday 2 to Friday 27 November]
 
 Starting diagnosis: [what the student handles well, what blocks them]
 Goal for the month: [the target outcome, with numbers where possible]
-Carried over from last month: [3 points for the recap column]
-Vocabulary: [30 words, 3 sets of 10, theme if relevant]
+Carried over from last month: [2 or 3 points for the recap columns]
+Vocabulary: [24 words, 3 sets of 8, theme if relevant]
 
 Field names are a fixed contract. Use these exactly, add nothing, rename
 nothing:
@@ -49,23 +54,33 @@ rows[]   word, pos, gloss
 
 Format constraints to respect:
 - `lang` is either "en" or "zh", nothing else
-- `intro.cards` holds exactly 3 entries, `intro.recap` exactly 3,
-  `cover.stats` exactly 3
+- **Tracks are exactly the ones I listed, no more, no fewer.** One `intro.cards`
+  entry per track. If I list two tracks, produce two cards and the layout falls
+  back to two columns on its own. Never invent a third track to fill a slot.
+- **Never pad a day.** If a track does not apply on a given day, leave that task
+  out of `tasks`. Do not produce a task with an empty `text`, and never a
+  duration of "0 min". A day with fewer tracks renders correctly.
+- `intro.recap` holds 2 or 3 columns, `cover.stats` 2 or 3 entries
 - each `label_lines` is at most 2 short lines
-- each day holds 1 to 5 tracks, never more
+- each day holds 1 to 5 tracks
 - the same track keeps the same spelling everywhere, including case
 - `dur` uses one single unit form throughout, written like the example,
   for instance "10 min"
 - a task `text` stays under 260 characters
 - each vocabulary `gloss` stays under 95 characters, it has to fit on one line
+- **at most 24 vocabulary rows per page**, so 3 sets of 8 or 2 sets of 10 up to
+  12. More than that runs off the bottom of the page. Split into another entry
+  in `vocab` rather than crowding one page.
 - `vocab[].note` may be an empty string on pages without a note
 
 Before you reply, check your own output against this list:
 1. no field name outside the contract above, at any level
-2. exactly 3 cards, 3 recap columns, 3 stats
-3. every task has all three of `track`, `text`, `dur`
-4. one spelling per track, one unit form for `dur`
-5. the reply starts with `{` and ends with `}`, nothing before, nothing after
+2. as many cards as tracks I listed, and no track I did not list
+3. no task with an empty `text` or a zero duration
+4. every task has all three of `track`, `text`, `dur`
+5. one spelling per track, one unit form for `dur`
+6. no vocabulary page above 24 rows
+7. the reply starts with `{` and ends with `}`, nothing before, nothing after
 
 ---
 

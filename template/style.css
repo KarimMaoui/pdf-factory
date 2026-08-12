@@ -82,8 +82,10 @@ html, body {
   width: 34.5pt; height: 555.8pt;
   background: var(--green);
 }
+/* -16pt place le haut des lettres a 7pt du bord, comme le modele, donc le mot
+   entier est visible. Mesure: le haut d'encre tombe a top + 23pt. */
 .cover .watermark {
-  position: absolute; left: 17pt; top: -60pt;
+  position: absolute; left: 17pt; top: -16pt;
   font: 700 150pt/1 var(--display);
   letter-spacing: -0.02em;
   color: var(--mark);
@@ -324,6 +326,10 @@ html, body {
   display: grid; grid-template-columns: 162.3pt 133.2pt 1fr;
   padding: 15.5pt 0 0 28.4pt;
 }
+/* Un eleve n'a pas forcement 3 pistes. La grille suit le nombre reel plutot
+   que d'obliger a inventer une piste vide pour remplir la troisieme colonne. */
+.mins.cols-2 { grid-template-columns: 246.7pt 1fr; }
+.mins.cols-1 { grid-template-columns: 1fr; }
 .mins .num { font: 700 24pt/1 var(--display); color: var(--ink2); }
 .mins .unit {
   margin-top: 17pt;
@@ -338,6 +344,8 @@ html, body {
   display: grid; grid-template-columns: 153pt 153pt 153pt;
   justify-content: space-between;
 }
+.tcards.cols-2 { grid-template-columns: 238.1pt 238.1pt; }
+.tcards.cols-1 { grid-template-columns: 1fr; }
 /* pas de hauteur fixe: la grille egalise les trois cartes sur la plus haute,
    comme le modele, qui fait 206.2pt en anglais et 178.5pt en chinois */
 .tcard {
@@ -377,6 +385,8 @@ html, body {
   display: grid; grid-template-columns: 155.2pt 154.5pt 155.2pt;
   justify-content: space-between;
 }
+.recap.cols-2 { grid-template-columns: 239.6pt 239.6pt; }
+.recap.cols-1 { grid-template-columns: 1fr; }
 .recap .col {
   background: var(--mint2);
   padding: 14pt 17pt 19pt 17pt;

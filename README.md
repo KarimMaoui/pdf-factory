@@ -170,13 +170,26 @@ It rejects, with the exact path of the offending field:
 - a field name that is not in the contract, at any level, which is how AI drift
   shows up: `dur` becomes `duration`, or an extra `notes` key appears
 - a missing field, or one holding the wrong type
-- the wrong number of cards, recap columns or cover stats, since those grids
-  have exactly three columns
+- more than three cards, recap columns or cover stats, since those grids hold
+  three at most. Fewer is fine, the grid follows the count.
+- a padded task: one with an empty `text`, or a duration of `0 min`, which is
+  what an AI produces when a track does not apply and it fills the slot anyway
 - the same track spelled two ways, for instance `GRAMMAR` and `grammar`
+- a vocabulary page whose sets do not physically fit, computed from the same
+  measurements as the stylesheet. The message gives the overflow in points and
+  the row count that does fit
 
 And it flags, without blocking: mixed duration units, more tracks than the
 model uses, a gloss too long for its line, a task text long enough to stretch
 its row.
+
+## Tracks
+
+A student does not necessarily have three. `Applications` makes sense for
+someone applying to university and none at all for someone else. The layout
+follows the real number: one to three tracks, and the method page switches to
+two columns or one on its own. Nothing has to be invented to fill a column, and
+a day that skips a track simply has fewer rows.
 
 Every message is written to be pasted straight back into the conversation. The
 AI corrects it in one turn.
