@@ -1,0 +1,223 @@
+{
+  "lang": "en",
+  "student": "Léa Fontaine",
+  "plan_label": "October plan",
+  "cover": {
+    "watermark": "OCT",
+    "name": "LÉA",
+    "title": "OCTOBER STUDY PLAN",
+    "subtitle": [
+      "Grammar, IELTS, and interviews",
+      "Forty five minutes a day, three weeks"
+    ],
+    "stats": [
+      { "value": "45", "label_lines": ["MINUTES", "A DAY"] },
+      { "value": "4", "label_lines": ["DAILY", "TRACKS"] },
+      { "value": "120", "label_lines": ["GRAMMAR", "POINTS"] }
+    ],
+    "footer": "CONSISTENCY BEATS INTENSITY",
+    "ring": { "value": "45", "label": "MIN A DAY" }
+  },
+  "intro": {
+    "title": "How October Works",
+    "cards": [
+      {
+        "label": "TRACK I",
+        "title": "Grammar",
+        "text": "One hundred twenty grammar points, forty a week. Each point is drilled three ways: recognition, correction, and free production. The reference table is at the back.",
+        "minutes": "15",
+        "unit": "MINUTES GRAMMAR"
+      },
+      {
+        "label": "TRACK II",
+        "title": "IELTS",
+        "text": "One band skill each weekday. Writing Task 2 on Tuesday and Thursday, Speaking Part 2 on Wednesday. Target 7.0 overall with nothing below 6.5.",
+        "minutes": "15",
+        "unit": "MINUTES IELTS"
+      },
+      {
+        "label": "TRACK III",
+        "title": "Interviews",
+        "text": "Build a bank of eight stories, rehearse two per week, and record one answer a day. Short answers first, then add the numbers that make them credible.",
+        "minutes": "15",
+        "unit": "MINUTES INTERVIEWS"
+      }
+    ],
+    "recap_title": "Carrying forward from September",
+    "recap": [
+      {
+        "label": "SEPTEMBER GOALS",
+        "paras": [
+          "Vocabulary deck finished, fifty words retained.",
+          "TOEFL baseline established at band 5.0.",
+          "Shortlist reduced from eleven programmes to five."
+        ]
+      },
+      {
+        "label": "WHAT SLIPPED",
+        "paras": [
+          "Statement of Purpose still at four hundred words.",
+          "Only one teacher confirmed for a letter of recommendation."
+        ]
+      },
+      {
+        "label": "OCTOBER FOCUS",
+        "paras": [
+          "Close the two items above in week one, then move entirely to interview preparation."
+        ]
+      }
+    ]
+  },
+  "weeks": [
+    {
+      "label": "WEEK ONE",
+      "title": "Close the September gaps",
+      "dates": "Wednesday 1 to Sunday 5 October",
+      "days": [
+        {
+          "num": "1",
+          "dow": "WED",
+          "tasks": [
+            { "track": "GRAMMAR", "text": "Conditionals, all three types. Write one sentence per type about your own application timeline.", "dur": "15 min" },
+            { "track": "IELTS", "text": "One Writing Task 2 plan only, no full essay. Thesis plus three supporting ideas.", "dur": "15 min" },
+            { "track": "INTERVIEWS", "text": "Extend the Statement of Purpose from four hundred to five hundred words. This is the one item that has slipped twice now, so it goes first in the day rather than last, and it stays there until it is finished.", "dur": "15 min" }
+          ]
+        },
+        {
+          "num": "2",
+          "dow": "THU",
+          "tasks": [
+            { "track": "GRAMMAR", "text": "Relative clauses, defining and non defining.", "dur": "15 min" },
+            { "track": "IELTS", "text": "Write the essay planned yesterday, forty minutes, timed.", "dur": "15 min" }
+          ]
+        },
+        {
+          "num": "3",
+          "dow": "FRI",
+          "tasks": [
+            { "track": "GRAMMAR", "text": "Articles with abstract nouns.", "dur": "15 min" },
+            { "track": "IELTS", "text": "Speaking Part 2, two recordings of two minutes.", "dur": "15 min" },
+            { "track": "INTERVIEWS", "text": "Ask the second teacher in person. Agreement is the goal, not the form.", "dur": "15 min" },
+            { "track": "REVIEW", "text": "Sort the week's grammar errors into three types.", "dur": "10 min" }
+          ]
+        },
+        {
+          "num": "4",
+          "dow": "SAT",
+          "tasks": [
+            { "track": "GRAMMAR", "text": "Cumulative test on the week's forty points.", "dur": "15 min" },
+            { "track": "IELTS", "text": "Full timed Reading section, log the band.", "dur": "30 min" }
+          ]
+        },
+        {
+          "num": "5",
+          "dow": "SUN",
+          "tasks": [
+            { "track": "REVIEW", "text": "Name one fix for the week ahead and write it at the top of Monday.", "dur": "15 min" }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "WEEK TWO",
+      "title": "Interview bank and mock rounds",
+      "dates": "Monday 6 to Sunday 12 October",
+      "days": [
+        {
+          "num": "6",
+          "dow": "MON",
+          "tasks": [
+            { "track": "GRAMMAR", "text": "Passive voice in academic register.", "dur": "15 min" },
+            { "track": "INTERVIEWS", "text": "Draft stories one and two of the bank of eight.", "dur": "30 min" }
+          ]
+        },
+        {
+          "num": "7",
+          "dow": "TUE",
+          "tasks": [
+            { "track": "IELTS", "text": "Writing Task 2, full essay, forty minutes.", "dur": "15 min" },
+            { "track": "INTERVIEWS", "text": "Rehearse story one aloud, record, and listen once.", "dur": "15 min" }
+          ]
+        },
+        {
+          "num": "8",
+          "dow": "WED",
+          "tasks": [
+            { "track": "GRAMMAR", "text": "Reported speech and backshift.", "dur": "15 min" },
+            { "track": "IELTS", "text": "Speaking Part 3, two questions, unprepared.", "dur": "15 min" },
+            { "track": "INTERVIEWS", "text": "First mock round with a peer, three questions only.", "dur": "20 min" }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "WEEK THREE",
+      "title": "Consolidate and submit",
+      "dates": "Monday 13 to Friday 17 October",
+      "days": [
+        {
+          "num": "9",
+          "dow": "MON",
+          "tasks": [
+            { "track": "REVIEW", "text": "Read the Statement of Purpose aloud once and cut ten per cent.", "dur": "20 min" }
+          ]
+        },
+        {
+          "num": "10",
+          "dow": "TUE",
+          "tasks": [
+            { "track": "INTERVIEWS", "text": "Second mock round, full length, recorded.", "dur": "30 min" },
+            { "track": "REVIEW", "text": "Submit the two applications with the earliest deadlines.", "dur": "15 min" }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "title": "Grammar reference, Points 1 to 12",
+      "header": "Grammar reference",
+      "note": "One hundred twenty points across October, forty a week. The notes below are working reminders, not full rules. The complete table is on page 10.",
+      "sets": [
+        {
+          "label": "BLOCK ONE, WEEK ONE",
+          "rows": [
+            { "word": "conditional", "pos": "type 1", "gloss": "real possibility: if plus present, then will plus infinitive" },
+            { "word": "conditional", "pos": "type 2", "gloss": "unreal present: if plus past, then would plus infinitive" },
+            { "word": "conditional", "pos": "type 3", "gloss": "unreal past: if plus past perfect, then would have plus participle" },
+            { "word": "relative", "pos": "defining", "gloss": "identifies which one, no commas, that is allowed" },
+            { "word": "relative", "pos": "non defining", "gloss": "adds information, commas required, that is not allowed" },
+            { "word": "article", "pos": "zero", "gloss": "abstract nouns used in general take no article" },
+            { "word": "article", "pos": "definite", "gloss": "the marks a noun already identified or unique" }
+          ]
+        },
+        {
+          "label": "BLOCK TWO, WEEK TWO",
+          "rows": [
+            { "word": "passive", "pos": "agentless", "gloss": "used when the actor is unknown or irrelevant" },
+            { "word": "passive", "pos": "with by", "gloss": "keeps the actor but moves it out of subject position" },
+            { "word": "reported", "pos": "backshift", "gloss": "tense moves one step back after a past reporting verb" },
+            { "word": "reported", "pos": "no backshift", "gloss": "kept in present when the statement is still true" },
+            { "word": "hedging", "pos": "modal", "gloss": "may, might, could soften a claim without weakening it" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Grammar reference, Points 13 to 16",
+      "header": "Grammar reference",
+      "note": "",
+      "sets": [
+        {
+          "label": "BLOCK THREE, WEEK THREE",
+          "rows": [
+            { "word": "inversion", "pos": "negative", "gloss": "never, rarely, seldom at the front force auxiliary inversion" },
+            { "word": "cleft", "pos": "it clause", "gloss": "it was X that Y, used to foreground one element" },
+            { "word": "nominalisation", "pos": "noun", "gloss": "turning a verb into a noun to compress a clause" },
+            { "word": "cohesion", "pos": "linker", "gloss": "however contrasts, therefore concludes, moreover adds" }
+          ]
+        }
+      ]
+    }
+  ]
+}

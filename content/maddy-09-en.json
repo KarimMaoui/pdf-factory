@@ -1,0 +1,1063 @@
+{
+  "lang": "en",
+  "student": "Maddy",
+  "plan_label": "September plan",
+  "cover": {
+    "watermark": "SEP",
+    "name": "MADDY",
+    "title": "SEPTEMBER DAILY PLAN",
+    "subtitle": [
+      "Vocabulary, TOEFL, and applications",
+      "Thirty minutes a day, thirty days"
+    ],
+    "stats": [
+      {
+        "value": "30",
+        "label_lines": [
+          "MINUTES",
+          "A DAY"
+        ]
+      },
+      {
+        "value": "3",
+        "label_lines": [
+          "DAILY",
+          "TRACKS"
+        ]
+      },
+      {
+        "value": "50",
+        "label_lines": [
+          "VOCABULARY",
+          "WORDS"
+        ]
+      }
+    ],
+    "footer": "PREPARATION IS A DAILY HABIT",
+    "ring": {
+      "value": "30",
+      "label": "MIN A DAY"
+    }
+  },
+  "intro": {
+    "title": "How This Plan Works",
+    "cards": [
+      {
+        "label": "TRACK I",
+        "title": "Vocabulary",
+        "text": "The September vocab deck: fifty words, split into five sets of ten, one set a week. Each set runs through the same six modes: first meeting, retrieval, collocation, word forms, flashcard drill, and cumulative testing. The full list is printed at the back.",
+        "minutes": "10",
+        "unit": "MINUTES VOCABULARY"
+      },
+      {
+        "label": "TRACK II",
+        "title": "TOEFL",
+        "text": "One skill each weekday, one timed section on Saturday, and an error review on Sunday. Target band 4.5 to 5.0 overall with nothing under 4.0, on the revised 1 to 6 scale. Reading and Listening adapt to performance, so early accuracy matters more than volume.",
+        "minutes": "10",
+        "unit": "MINUTES TOEFL"
+      },
+      {
+        "label": "TRACK III",
+        "title": "Applications",
+        "text": "One sequence: identify and formally ask the two teachers, draft and revise the Statement of Purpose, write the two hundred word activity essay, build the High School Portfolio folder, and finish the one page CV.",
+        "minutes": "10",
+        "unit": "MINUTES APPLICATIONS"
+      }
+    ],
+    "recap_title": "Carrying forward from spring and summer",
+    "recap": [
+      {
+        "label": "SPRING GOALS",
+        "paras": [
+          "Duolingo practice test to predict TOEFL band.",
+          "High School Portfolio folder started, with certificates and strong essays.",
+          "Two teachers identified for letters of recommendation in English.",
+          "Draft opened: Statement of Purpose, why Japan."
+        ],
+        "text": "Duolingo practice test to predict TOEFL band. High School Portfolio folder started, with certificates and strong essays. Two teachers identified for letters of recommendation in English. Draft opened: Statement of Purpose, why Japan."
+      },
+      {
+        "label": "SUMMER GOALS",
+        "paras": [
+          "Statement of Purpose expanded to five hundred words.",
+          "Two hundred word activity essay drafted.",
+          "One page CV written and tailored for admissions.",
+          "Teachers updated with the summer's achievements."
+        ],
+        "text": "Statement of Purpose expanded to five hundred words. Two hundred word activity essay drafted. One page CV written and tailored for admissions. Teachers updated with the summer's achievements."
+      },
+      {
+        "label": "SEPTEMBER GOALS",
+        "paras": [
+          "Catch up on tasks from spring and summer that have not yet been completed."
+        ],
+        "text": "Catch up on tasks from spring and summer that have not yet been completed."
+      }
+    ]
+  },
+  "weeks": [
+    {
+      "label": "WEEK ONE",
+      "title": "Shortlist, teachers, and testing",
+      "dates": "Tuesday 1 to Sunday 6 September",
+      "days": [
+        {
+          "num": "1",
+          "dow": "TUE",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Read Set 1 aloud. Write one original sentence for each of the ten words.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Do a Reading section on BestMyTest, untimed, to see the starting band before September practice begins.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Open the shortlist: Keio SFC GIGA, Waseda SILS, Waseda SPSE, Waseda SSS, and Ritsumeikan APU. Add Waseda JCulP if the media-and-society angle fits.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "2",
+          "dow": "WED",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Cover the glosses and write the meanings of Set 1 from memory. Mark the misses.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One Listening lecture using a fixed note template: main claim, three supports, one contrast.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Identify two teachers who can write letters of recommendation in English. Note the subject each will speak to.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "3",
+          "dow": "THU",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Collocations for Set 1: the two verbs and one preposition each word travels with.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One Writing for an Academic Discussion response in ten minutes.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Ask both teachers in person, briefly. Do not send forms yet. Agreement is the goal today.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "4",
+          "dow": "FRI",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Word forms for six words in Set 1: noun, verb, adjective, adverb.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Two independent Speaking answers of forty five seconds, recorded and played back once.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Register for the TOEFL sitting that reports before the Keio GIGA deadline. Target band 4.5 to 5.0 overall, nothing under 4.0.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "5",
+          "dow": "SAT",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Test Set 1 in both directions: word to meaning, then meaning to word.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Do a timed Reading section on BestMyTest. Log the band on the one to six scale.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Record the institution codes each university uses for direct score reporting, and the deadline for the earliest window.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "6",
+          "dow": "SUN",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Write one paragraph using six words from Set 1. Promote any word missed twice.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Sort the week's errors into three types and name one fix for the week ahead.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Confirm the working list: Keio GIGA and APU in September, three Waseda programs in January, and any late option after that.",
+              "dur": "10 min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "WEEK TWO",
+      "title": "Documents and the request to teachers",
+      "dates": "Monday 7 to Sunday 13 September",
+      "days": [
+        {
+          "num": "7",
+          "dow": "MON",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Read Set 2 aloud and write one original sentence for each of the ten words.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Do a Reading section on BestMyTest with accuracy as the only target, since early answers set the difficulty.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Request the official transcript from the school office. Note the turnaround time in writing.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "8",
+          "dow": "TUE",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Cover the glosses and write the meanings of Set 2 from memory.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One Listening conversation. Rewrite the notes into three sentences of summary.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Request the certificate of expected graduation on each university's own template.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "9",
+          "dow": "WED",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Collocations for Set 2, written as phrases rather than as single words.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One Academic Discussion response in ten minutes, then one edit for precision only.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Check the passport stays valid past the end of 2027 and scan the photograph page.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "10",
+          "dow": "THU",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Word forms for six words in Set 2.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Two Speaking answers recorded, then one repeat of the weaker of the two.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Send both teachers a formal written request with the exact forms and links. Give each the earliest deadline plus fourteen days.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "11",
+          "dow": "FRI",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Five minutes on the online flashcard companion, then one test of Set 2.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One timed Writing task at examination pace, stopping exactly on time.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Open one document titled Statement of Purpose. Write for twenty minutes without editing. Cover: why this subject, why Japan.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "12",
+          "dow": "SAT",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Cumulative test of Sets 1 and 2 together, in both directions.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One full Listening section, timed. Log the band.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Add to the Statement of Purpose for twenty minutes: one specific moment that made the subject stick.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "13",
+          "dow": "SUN",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Write one paragraph using six words from Set 2. Promote any word missed twice.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Compare this week's bands with last week and name the section holding the most available gain.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Collect the school profile or brochure link that several applications request. Save it in the portfolio folder.",
+              "dur": "10 min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "WEEK THREE",
+      "title": "Build the portfolio and the activity descriptions",
+      "dates": "Monday 14 to Sunday 20 September",
+      "days": [
+        {
+          "num": "14",
+          "dow": "MON",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Read Set 3 aloud and write one original sentence for each of the ten words.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Do a Reading section on BestMyTest. Note every question type that was answered wrongly.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Create a folder called High School Portfolio. Add certificates, awards, and strong essays from the last three years.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "15",
+          "dow": "TUE",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Cover the glosses and write the meanings of Set 3 from memory.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One Listening lecture at 1.25 speed, then once at normal speed to check.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "List every volunteer, club, and shadowing entry in one inventory, with dates and hours next to each.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "16",
+          "dow": "WED",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Collocations for Set 3.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One Academic Discussion response that opens by naming a position, not by restating the prompt.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Choose the three strongest entries. Two should show sustained commitment, one should show initiative.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "17",
+          "dow": "THU",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Word forms for six words in Set 3, plus one confusion pair from earlier sets.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Two Speaking answers, each with a fifteen second plan written before recording.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Find one piece of evidence for each of the three: certificate, photograph, link, or short letter of confirmation.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "18",
+          "dow": "FRI",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Five minutes on the flashcard companion, then one test of Set 3.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Do a timed Reading section on BestMyTest, then spend one minute per wrong answer explaining the trap.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Draft activity description one, at one hundred words. Concrete verbs, checkable claims.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "19",
+          "dow": "SAT",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Cumulative test of Sets 1 to 3 together.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One full Writing task, timed. Log the band and one improvement.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Draft activity description two, at one hundred words.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "20",
+          "dow": "SUN",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Write one paragraph using six words from Set 3. Promote any word missed twice.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Error review. Choose the one habit to change for the coming week.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Draft activity description three, then cut all three to exactly one hundred words each.",
+              "dur": "10 min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "WEEK FOUR",
+      "title": "Finish the essays and the CV",
+      "dates": "Monday 21 to Sunday 27 September",
+      "days": [
+        {
+          "num": "21",
+          "dow": "MON",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Read Set 4 aloud and write one original sentence for each of the ten words.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Do a Reading section on BestMyTest with a strict two minute limit on the first read of each passage.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Bring the Statement of Purpose up to five hundred words in one sitting. No editing while drafting.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "22",
+          "dow": "TUE",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Cover the glosses and write the meanings of Set 4 from memory.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One Listening lecture, predicting each question before it is asked.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Revise the Statement of Purpose for structure only: one idea per paragraph, a clear final line.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "23",
+          "dow": "WED",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Collocations for Set 4.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One Academic Discussion response that names a counterargument and answers it.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Revise the Statement of Purpose for language: cut adjectives, replace vague verbs, remove repetition.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "24",
+          "dow": "THU",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Word forms for six words in Set 4.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Two Speaking answers: one on a familiar topic, one on an unfamiliar topic.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Draft a second essay of two hundred words on one activity or volunteer commitment. Show the work, not the feeling.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "25",
+          "dow": "FRI",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Five minutes on the flashcard companion, then one test of Set 4.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One timed section at examination pace, chosen from the weakest skill.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Revise the two hundred word essay. Cut anything that could apply to any student.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "26",
+          "dow": "SAT",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Cumulative test of Sets 1 to 4 together.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One full section, timed. Log the band and compare it with the first week.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Write a one page CV: activities, volunteering, clubs, languages, skills. Save as a PDF.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "27",
+          "dow": "SUN",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Write one paragraph using six words from Set 4. Promote any word missed twice.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Decide on the evidence whether a second TOEFL sitting is needed, and where it would fall.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Record a two minute spoken answer to why this program, as practice for the video assignment.",
+              "dur": "10 min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "WEEK FIVE",
+      "title": "Systems ready for October",
+      "dates": "Monday 28 to Wednesday 30 September",
+      "days": [
+        {
+          "num": "28",
+          "dow": "MON",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Read Set 5 aloud and write one original sentence for each of the ten words.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Do a Reading section on BestMyTest. Confirm the pacing that produced the best band this month.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Create every portal account the working list requires and store the credentials safely.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "29",
+          "dow": "TUE",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Collocations for Set 5, then one test of the set in both directions.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "One Listening section, timed, as a checkpoint before October.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Confirm a payment method that works from abroad. Fees run near 35,000 yen per program.",
+              "dur": "10 min"
+            }
+          ]
+        },
+        {
+          "num": "30",
+          "dow": "WED",
+          "tasks": [
+            {
+              "track": "VOCABULARY",
+              "text": "Audit all fifty words. Count what has held and carry the priority list into October.",
+              "dur": "10 min"
+            },
+            {
+              "track": "TOEFL",
+              "text": "Write a one page October study plan, with any second TOEFL sitting fixed in the calendar.",
+              "dur": "10 min"
+            },
+            {
+              "track": "APPLICATIONS",
+              "text": "Enter every deadline into the calendar with its closing hour in Japan Standard Time, and set a reminder three days before each.",
+              "dur": "10 min"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "title": "Vocabulary, Sets 1 and 2",
+      "header": "Vocabulary reference",
+      "note": "Fifty words in the September vocab deck, ten a week. The glosses below are working definitions, kept short for quick recall. The online flashcard companion is listed on page 10.",
+      "sets": [
+        {
+          "label": "SET ONE, WEEK ONE",
+          "rows": [
+            {
+              "word": "alienate",
+              "pos": "verb",
+              "gloss": "to push someone into feeling shut out or estranged"
+            },
+            {
+              "word": "amply",
+              "pos": "adverb",
+              "gloss": "more than sufficiently"
+            },
+            {
+              "word": "anathema",
+              "pos": "noun",
+              "gloss": "something detested or formally condemned"
+            },
+            {
+              "word": "behemoth",
+              "pos": "noun",
+              "gloss": "something enormous and powerful"
+            },
+            {
+              "word": "blasphemy",
+              "pos": "noun",
+              "gloss": "speech or action that insults what is held sacred"
+            },
+            {
+              "word": "charismatic",
+              "pos": "adjective",
+              "gloss": "magnetic in a way that draws people in"
+            },
+            {
+              "word": "chicanery",
+              "pos": "noun",
+              "gloss": "trickery used to deceive, often in legal or financial dealings"
+            },
+            {
+              "word": "coincide",
+              "pos": "verb",
+              "gloss": "to happen at the same time, or to match exactly"
+            },
+            {
+              "word": "cumulative",
+              "pos": "adjective",
+              "gloss": "building up through repeated additions"
+            },
+            {
+              "word": "curtail",
+              "pos": "verb",
+              "gloss": "to cut back, shorten, or restrict"
+            }
+          ]
+        },
+        {
+          "label": "SET TWO, WEEK TWO",
+          "rows": [
+            {
+              "word": "declivity",
+              "pos": "noun",
+              "gloss": "a downward slope"
+            },
+            {
+              "word": "deplore",
+              "pos": "verb",
+              "gloss": "to condemn something strongly"
+            },
+            {
+              "word": "dispel",
+              "pos": "verb",
+              "gloss": "to drive away a doubt, fear, or false idea"
+            },
+            {
+              "word": "emphasize",
+              "pos": "verb",
+              "gloss": "to give particular weight or prominence to"
+            },
+            {
+              "word": "encroach",
+              "pos": "verb",
+              "gloss": "to intrude gradually on what belongs to another"
+            },
+            {
+              "word": "foliage",
+              "pos": "noun",
+              "gloss": "the mass of leaves on plants or trees"
+            },
+            {
+              "word": "foppish",
+              "pos": "adjective",
+              "gloss": "fussily preoccupied with appearance and manners"
+            },
+            {
+              "word": "harrowing",
+              "pos": "adjective",
+              "gloss": "deeply distressing"
+            },
+            {
+              "word": "hypocrisy",
+              "pos": "noun",
+              "gloss": "professing values that one does not actually live by"
+            },
+            {
+              "word": "ignominious",
+              "pos": "adjective",
+              "gloss": "humiliating, bringing disgrace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Vocabulary, Sets 3 and 4",
+      "header": "Vocabulary reference",
+      "note": "",
+      "sets": [
+        {
+          "label": "SET THREE, WEEK THREE",
+          "rows": [
+            {
+              "word": "impeccable",
+              "pos": "adjective",
+              "gloss": "faultless, without any error"
+            },
+            {
+              "word": "improvise",
+              "pos": "verb",
+              "gloss": "to make something up on the spot, without preparation"
+            },
+            {
+              "word": "intermittent",
+              "pos": "adjective",
+              "gloss": "stopping and starting, not continuous"
+            },
+            {
+              "word": "interrogate",
+              "pos": "verb",
+              "gloss": "to question closely and systematically"
+            },
+            {
+              "word": "laborious",
+              "pos": "adjective",
+              "gloss": "demanding long or heavy effort"
+            },
+            {
+              "word": "lavish",
+              "pos": "adjective",
+              "gloss": "extravagant to the point of excess"
+            },
+            {
+              "word": "leeway",
+              "pos": "noun",
+              "gloss": "room to act or decide freely"
+            },
+            {
+              "word": "linearity",
+              "pos": "noun",
+              "gloss": "the quality of running in a straight or ordered sequence"
+            },
+            {
+              "word": "materialism",
+              "pos": "noun",
+              "gloss": "valuing possessions above other things"
+            },
+            {
+              "word": "narcissistic",
+              "pos": "adjective",
+              "gloss": "absorbed in oneself and one's own image"
+            }
+          ]
+        },
+        {
+          "label": "SET FOUR, WEEK FOUR",
+          "rows": [
+            {
+              "word": "platitude",
+              "pos": "noun",
+              "gloss": "a worn remark offered as though it were wisdom"
+            },
+            {
+              "word": "posthumous",
+              "pos": "adjective",
+              "gloss": "happening or awarded after the person has died"
+            },
+            {
+              "word": "probity",
+              "pos": "noun",
+              "gloss": "strict honesty and integrity"
+            },
+            {
+              "word": "rationalize",
+              "pos": "verb",
+              "gloss": "to invent a reasonable sounding excuse for something"
+            },
+            {
+              "word": "reproof",
+              "pos": "noun",
+              "gloss": "an expression of disapproval; a rebuke"
+            },
+            {
+              "word": "resuscitate",
+              "pos": "verb",
+              "gloss": "to revive someone from unconsciousness"
+            },
+            {
+              "word": "schism",
+              "pos": "noun",
+              "gloss": "a lasting split within a group or organisation"
+            },
+            {
+              "word": "sequester",
+              "pos": "verb",
+              "gloss": "to set apart or isolate from outside influence"
+            },
+            {
+              "word": "seraphic",
+              "pos": "adjective",
+              "gloss": "serene, angelic in manner"
+            },
+            {
+              "word": "speculate",
+              "pos": "verb",
+              "gloss": "to form a theory without firm evidence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Vocabulary, Set 5",
+      "header": "Vocabulary reference",
+      "note": "",
+      "sets": [
+        {
+          "label": "SET FIVE, WEEK FIVE",
+          "rows": [
+            {
+              "word": "staid",
+              "pos": "adjective",
+              "gloss": "settled, serious, and unadventurous"
+            },
+            {
+              "word": "subjugate",
+              "pos": "verb",
+              "gloss": "to bring under domination or control"
+            },
+            {
+              "word": "supercilious",
+              "pos": "adjective",
+              "gloss": "haughty and disdainful toward others"
+            },
+            {
+              "word": "surmount",
+              "pos": "verb",
+              "gloss": "to overcome an obstacle or difficulty"
+            },
+            {
+              "word": "thesis",
+              "pos": "noun",
+              "gloss": "a proposition put forward to be argued and defended"
+            },
+            {
+              "word": "timorous",
+              "pos": "adjective",
+              "gloss": "timid, easily frightened"
+            },
+            {
+              "word": "trounce",
+              "pos": "verb",
+              "gloss": "to defeat decisively"
+            },
+            {
+              "word": "truculence",
+              "pos": "noun",
+              "gloss": "aggressive hostility"
+            },
+            {
+              "word": "usurp",
+              "pos": "verb",
+              "gloss": "to seize power or a position wrongfully"
+            },
+            {
+              "word": "warp",
+              "pos": "verb",
+              "gloss": "to twist or bend out of shape"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

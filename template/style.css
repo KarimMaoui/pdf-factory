@@ -1,0 +1,445 @@
+/* ============================================================
+   Plan mensuel. Print CSS pour Chromium headless (Playwright).
+   Toutes les cotes sont relevees au point pres sur le PDF modele.
+   Ne pas modifier le contenu ici: il vient de content/*.json.
+   ============================================================ */
+
+@page { size: A4; margin: 0; }
+
+:root {
+  /* palette relevee sur le PDF */
+  --ink:        #0C3A29;   /* vert fonce principal */
+  --ink2:       #11492F;   /* titres, numeros de jour */
+  --mark:       #1B4636;   /* filigrane SEP sur fond vert */
+  --green:      #4FB483;   /* accents pleins */
+  --pale:       #7FCFA5;   /* libelles sur fond vert, anneau */
+  --paper:      #EAEAEA;   /* fond de page */
+  --rule:       #DCDCDC;   /* separateurs */
+  --track:      #1F7B4F;   /* libelles de piste */
+  --body:       #333333;   /* texte courant */
+  --mute:       #9AA5A0;   /* durees */
+  --grey:       #77706B;   /* petits libelles gris */
+  --hdr:        #1A1A1A;   /* nom en entete */
+  --pgno:       #555555;   /* numero de page */
+  --cardtext:   #DCECE4;   /* texte dans les cartes vertes */
+  --bannerdate: #BCD9C9;   /* dates dans le bandeau */
+  --mint1:      #CFEBDC;   /* bandeau de la ligne "10 minutes" */
+  --mint2:      #E2F2E9;   /* panneaux du recap */
+
+  /* Piles voulues identiques sur Windows et macOS.
+     Carlito et Calibri ont les memes metriques, donc les retours a la ligne
+     sont identiques que l'une ou l'autre soit trouvee.
+     Le gabarit a ete cale avec Calibri et Verdana: garder Verdana en premier
+     pour que les deux machines rendent la meme chose.
+     Lancer check_fonts.py sur une nouvelle machine pour verifier. */
+  --sans: "Carlito", "Calibri", "Helvetica Neue", Arial, sans-serif;
+  --display: "Verdana", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* gouttiere: le contenu commence a 51pt du bord, 70.9pt dans les cartes */
+  --pad: 51pt;
+  --inner: 19.9pt;
+}
+
+/* le chinois a besoin d'une pile de polices dediee */
+html[lang="zh"] {
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  --display: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+/* les glyphes CJK ont une boite de ligne plus haute: le modele demarre 3.3pt
+   plus bas sur les pages semaine */
+html[lang="zh"] .card { padding-top: 14.9pt; }
+html[lang="zh"] .tcard { padding-top: 21.3pt; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--sans);
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  position: relative;
+  width: 595.9pt;
+  height: 842.9pt;
+  overflow: hidden;
+  background: var(--paper);
+  break-after: page;
+  page-break-after: always;
+}
+.page:last-child { break-after: auto; page-break-after: auto; }
+
+/* ------------------------------------------------------------
+   COUVERTURE
+   ------------------------------------------------------------ */
+.cover .panel {
+  position: absolute; left: 0; top: 0;
+  width: 549.8pt; height: 555.8pt;
+  background: var(--ink);
+}
+.cover .sidebar {
+  position: absolute; left: 561pt; top: 0;
+  width: 34.5pt; height: 555.8pt;
+  background: var(--green);
+}
+.cover .watermark {
+  position: absolute; left: 17pt; top: -60pt;
+  font: 700 150pt/1 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--mark);
+  white-space: nowrap;
+}
+.cover .name {
+  position: absolute; left: var(--pad); top: 104pt;
+  font: 700 44pt/1 var(--display);
+  color: #fff;
+}
+.cover .tick {
+  position: absolute; left: var(--pad); top: 170.2pt;
+  width: 102pt; height: 12.8pt;
+  background: var(--green);
+}
+.cover .titlebox {
+  position: absolute; left: var(--pad); top: 208.5pt;
+  width: 241.5pt; height: 44.2pt;
+  background: var(--green);
+  display: flex; align-items: center;
+  padding-left: 19.9pt;
+}
+.cover .titlebox span {
+  font: 700 14pt/1 var(--display);
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.cover .subtitle {
+  position: absolute; left: var(--pad); top: 278.4pt;
+  font: 700 11.5pt/1.5 var(--sans);
+  color: #fff;
+}
+
+/* barres decoratives qui debordent a gauche */
+.cover .bar { position: absolute; left: 0; background: var(--green); }
+.cover .bar1 { top: 426pt;   width: 198.8pt; height: 17.2pt; }
+.cover .bar2 { top: 454.5pt; width: 135.8pt; height: 16.5pt; }
+.cover .bar3 { top: 482.2pt; width: 73.5pt;  height: 17.2pt; }
+
+/* anneau: disque blanc, 3 arcs verts, trou blanc, coeur fonce */
+.cover .ring {
+  position: absolute; left: 358.9pt; top: 421.9pt;
+  width: 188.9pt; height: 188.9pt;
+  border-radius: 50%;
+  background: #fff;
+}
+/* les trois disques concentriques sont centres sur l'anneau.
+   Attention: ne pas mettre display:block ici, .core a besoin de flex et
+   ce selecteur est plus specifique que .cover .core. */
+.cover .ring i, .cover .ring b {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.cover .ring i { display: block; }
+.cover .arcs {
+  width: 160.9pt; height: 160.9pt;
+  background: conic-gradient(
+    var(--pale)   0deg     114deg,   #fff 114deg   120.5deg,
+    var(--pale) 120.5deg   234deg,   #fff 234deg   241deg,
+    var(--pale) 241deg     354.5deg, #fff 354.5deg 360deg);
+}
+.cover .hole { width: 142pt; height: 142pt; background: #fff; }
+/* le padding bas remonte le contenu centre de la moitie de sa valeur:
+   c'est ce qui cale "30" et son libelle sur le modele */
+.cover .core {
+  width: 111.8pt; height: 111.8pt;
+  padding-bottom: 14pt;
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.cover .core em {
+  font: 700 38.6pt/1 var(--display);
+  font-style: normal;
+  color: #fff;
+}
+.cover .core span {
+  margin-top: 3pt;
+  font: 400 10.6pt/1 var(--display);
+  letter-spacing: 0.22em;
+  color: var(--pale);
+  text-indent: 0.22em;
+}
+
+/* bande basse: statistiques */
+.cover .stats {
+  position: absolute; left: var(--pad); top: 607.1pt;
+  display: flex; gap: 0;
+}
+/* largeurs relevees sur le modele: les colonnes ne sont pas regulieres */
+.cover .stat:nth-child(1) { width: 92.9pt; }
+.cover .stat:nth-child(2) { width: 85.6pt; }
+.cover .stat:nth-child(3) { width: auto; }
+.cover .stat em {
+  display: block;
+  font: 700 26pt/1.15 var(--display);
+  font-style: normal;
+  color: var(--ink);
+}
+.cover .stat span {
+  display: block; margin-top: 2.4pt;
+  font: 400 7.4pt/1.5 var(--sans);
+  letter-spacing: 0.12em;
+  color: var(--grey);
+  text-transform: uppercase;
+}
+.cover .footrule {
+  position: absolute; left: var(--pad); top: 703.5pt;
+  width: 221.2pt; height: 14.2pt;
+  background: var(--ink);
+}
+.cover .footnote {
+  position: absolute; left: var(--pad); top: 745.9pt;
+  font: 700 8pt/1 var(--display);
+  letter-spacing: 0.2em;
+  color: var(--ink2);
+}
+
+/* ------------------------------------------------------------
+   ENTETE COMMUNE AUX PAGES INTERIEURES
+   ------------------------------------------------------------ */
+.pg-head {
+  position: absolute; left: var(--pad); top: 39pt;
+  width: calc(100% - 2 * var(--pad));
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.pg-head .nm { font: 700 9pt/1.4 var(--display); color: var(--hdr); }
+.pg-head .sub { font: 400 7.6pt/1.6 var(--display); color: var(--grey); }
+.pg-head .pno { font: 400 10pt/1.2 var(--sans); color: var(--pgno); }
+
+/* ------------------------------------------------------------
+   PAGE SEMAINE
+   ------------------------------------------------------------ */
+.banner {
+  position: absolute; left: var(--pad); top: 86.2pt;
+  width: 493.5pt; height: 42.8pt;
+  background: var(--ink);
+  display: flex; align-items: center;
+  padding: 0 20.7pt 0 var(--inner);
+}
+.banner .wk-label {
+  width: 77.4pt; flex: none;
+  font: 700 8pt/1 var(--display);
+  letter-spacing: 0.17em;
+  color: var(--pale);
+}
+.banner .wk-title {
+  flex: 1;
+  font: 700 12.5pt/1 var(--display);
+  color: #fff;
+}
+.banner .wk-dates {
+  flex: none;
+  font: 400 8pt/1 var(--sans);
+  letter-spacing: 0.075em;
+  color: var(--bannerdate);
+}
+
+/* la carte s'ajuste au contenu, comme dans le modele: 516.8pt sur une semaine
+   pleine, 247.5pt sur une semaine courte. Pas de hauteur minimale. */
+.card {
+  position: absolute; left: var(--pad); top: 140.2pt;
+  width: 493.5pt;
+  background: #fff;
+  padding: 11.6pt var(--inner) 6pt var(--inner);
+}
+
+/* pas vertical releve sur le modele: 6.5 + 0.8 de filet + 7.5 = 14.8pt
+   entre le bas d'une journee et le haut de la suivante */
+.day {
+  display: grid;
+  grid-template-columns: 73.7pt 1fr;
+  padding-bottom: 6.5pt;
+}
+.day + .day { border-top: 0.8pt solid var(--rule); padding-top: 7.5pt; }
+
+.d-num { font: 700 14pt/1 var(--display); color: var(--ink2); }
+.d-dow {
+  margin-top: 5.6pt;
+  font: 400 7.4pt/1 var(--sans);
+  letter-spacing: 0.14em;
+  color: var(--grey);
+}
+.d-box {
+  margin-top: 7.5pt;
+  width: 9.8pt; height: 9.8pt;
+  border: 0.8pt solid var(--track);
+}
+
+/* la colonne de texte fait 259.1pt dans le modele: c'est ce qui determine les
+   retours a la ligne, donc a ne pas elargir */
+.task {
+  display: grid;
+  grid-template-columns: 79.3pt 1fr 39.3pt;
+  align-items: start;
+  column-gap: 0;
+}
+.task + .task { margin-top: 4.2pt; }
+.task .tk {
+  font: 700 6.8pt/1.6 var(--display);
+  letter-spacing: 0.16em;
+  color: var(--track);
+  padding-top: 1.4pt;
+}
+.task .tx { font: 400 8.5pt/1.33 var(--sans); color: var(--body); }
+.task .du {
+  font: 400 7.2pt/1.55 var(--sans);
+  color: var(--mute);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   PAGE INTRO
+   ------------------------------------------------------------ */
+/* le titre est aligne a droite sur la gouttiere: il s'adapte a la longueur
+   du texte et a la langue sans reglage manuel */
+.h1 {
+  position: absolute; left: var(--pad); top: 99pt;
+  width: 493.5pt;
+  text-align: right;
+  font: 700 27pt/1 var(--display);
+  color: var(--ink2);
+}
+.intro .accent {
+  position: absolute; left: var(--pad); top: 147.8pt;
+  width: 113.2pt; height: 11.2pt;
+  background: var(--green);
+}
+
+/* bandeau "10 minutes ..." : les 3 colonnes ne sont pas regulieres */
+.mins {
+  position: absolute; left: var(--pad); top: 184.5pt;
+  width: 493.5pt; height: 81pt;
+  background: var(--mint1);
+  display: grid; grid-template-columns: 162.3pt 133.2pt 1fr;
+  padding: 15.5pt 0 0 28.4pt;
+}
+.mins .num { font: 700 24pt/1 var(--display); color: var(--ink2); }
+.mins .unit {
+  margin-top: 17pt;
+  font: 400 7.6pt/1 var(--sans);
+  letter-spacing: 0.14em;
+  color: var(--mark);
+}
+
+.tcards {
+  position: absolute; left: var(--pad); top: 288pt;
+  width: 493.5pt;
+  display: grid; grid-template-columns: 153pt 153pt 153pt;
+  justify-content: space-between;
+}
+/* pas de hauteur fixe: la grille egalise les trois cartes sur la plus haute,
+   comme le modele, qui fait 206.2pt en anglais et 178.5pt en chinois */
+.tcard {
+  position: relative;
+  background: var(--ink);
+  padding: 18pt var(--inner) 22pt var(--inner);
+}
+.tcard .corner {
+  position: absolute; right: 0; top: 0;
+  width: 28.5pt; height: 17.2pt;
+  background: var(--green);
+}
+.tcard .lab {
+  font: 400 8pt/1 var(--display);
+  letter-spacing: 0.2em;
+  color: var(--pale);
+}
+.tcard .ttl {
+  margin-top: 7pt;
+  font: 700 12pt/1.2 var(--display);
+  color: #fff;
+}
+.tcard .txt {
+  margin-top: 14pt;
+  font: 400 8.6pt/1.57 var(--sans);
+  color: var(--cardtext);
+}
+
+.h2 {
+  position: absolute; left: var(--pad); top: 523pt;
+  font: 700 13pt/1 var(--display);
+  color: var(--ink2);
+}
+.recap {
+  position: absolute; left: var(--pad); top: 559.5pt;
+  width: 493.5pt;
+  display: grid; grid-template-columns: 155.2pt 154.5pt 155.2pt;
+  justify-content: space-between;
+}
+.recap .col {
+  background: var(--mint2);
+  padding: 14pt 17pt 19pt 17pt;
+}
+.recap .lab {
+  font: 700 7.2pt/1 var(--display);
+  letter-spacing: 0.16em;
+  color: var(--track);
+}
+.recap .txt {
+  margin-top: 9pt;
+  font: 400 8.4pt/1.43 var(--sans);
+  color: var(--body);
+}
+.recap .txt p + p { margin-top: 4.5pt; }
+
+/* ------------------------------------------------------------
+   PAGES DE REFERENCE VOCABULAIRE
+   ------------------------------------------------------------ */
+.vocab .accent {
+  position: absolute; left: var(--pad); top: 147.8pt;
+  width: 113.2pt; height: 11.2pt;
+  background: var(--green);
+}
+/* dans le modele, une page avec note et une page sans note ne demarrent pas
+   au meme point: 180pt avec note, 174pt sans */
+.vocab .body {
+  position: absolute; left: var(--pad); top: 181pt;
+  width: 493.5pt;
+}
+.vocab .body.no-note { top: 176pt; }
+.vocab .note {
+  font: 400 9.2pt/1.72 var(--sans);
+  color: var(--body);
+  margin-bottom: 16.5pt;
+}
+.vocab .set + .set { margin-top: 10.9pt; }
+.vocab .set-label {
+  font: 700 7.4pt/1 var(--display);
+  letter-spacing: 0.16em;
+  color: var(--track);
+  margin-bottom: 11pt;
+}
+/* colonnes: mot 51->150.2, nature 150.2->206.9, glose 206.9->544.5
+   pas de 20.25pt, mais le filet est a 16.3pt du haut de la ligne, pas en bas */
+.vocab .row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 99.2pt 56.7pt 1fr;
+  align-items: baseline;
+  height: 20.25pt;
+}
+/* filet en pseudo-element: une marge serait absorbee par la fusion des marges
+   et fausserait l'ecart entre les sets */
+.vocab .row::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 16.3pt;
+  height: 0.8pt;
+  background: #DEDEDE;
+}
+.vocab .w { font: 700 8.4pt/1 var(--display); color: var(--ink2); }
+.vocab .p {
+  font: 400 7.2pt/1 var(--sans);
+  color: var(--grey);
+}
+.vocab .g { font: 400 8.5pt/1 var(--sans); color: var(--body); }

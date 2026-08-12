@@ -1,0 +1,167 @@
+{#
+  Gabarit unique pour toutes les langues et tous les eleves.
+  Le contenu vient de content/*.json, rien n'est code en dur ici.
+  Variables attendues: lang, student, plan_label, cover, intro, weeks
+#}
+{%- macro page_head(name, sub, pno) -%}
+<header class="pg-head">
+  <div><div class="nm">{{ name }}</div><div class="sub">{{ sub }}</div></div>
+  <div class="pno">{{ pno }}</div>
+</header>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ student }} {{ plan_label }}</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+{# ---------- page 1: couverture ---------- #}
+<section class="page cover">
+  <div class="panel"></div>
+  <div class="sidebar"></div>
+  <div class="watermark">{{ cover.watermark }}</div>
+  <div class="name">{{ cover.name }}</div>
+  <div class="tick"></div>
+  <div class="titlebox"><span>{{ cover.title }}</span></div>
+  <div class="subtitle">
+    {% for line in cover.subtitle %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+  </div>
+
+  <div class="bar bar1"></div>
+  <div class="bar bar2"></div>
+  <div class="bar bar3"></div>
+
+  <div class="ring">
+    <i class="arcs"></i>
+    <i class="hole"></i>
+    <b class="core">
+      <em>{{ cover.ring.value }}</em>
+      {% if cover.ring.label %}<span>{{ cover.ring.label }}</span>{% endif %}
+    </b>
+  </div>
+
+  <div class="stats">
+    {% for s in cover.stats %}
+    <div class="stat">
+      <em>{{ s.value }}</em>
+      <span>
+        {%- for line in s.label_lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor -%}
+      </span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="footrule"></div>
+  <div class="footnote">{{ cover.footer }}</div>
+</section>
+
+{# ---------- page 2: comment le plan fonctionne ---------- #}
+<section class="page intro">
+  {{ page_head(student, plan_label, 2) }}
+
+  <div class="h1">{{ intro.title }}</div>
+  <div class="accent"></div>
+
+  <div class="mins">
+    {% for c in intro.cards %}
+    <div>
+      <div class="num">{{ c.minutes }}</div>
+      <div class="unit">{{ c.unit }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="tcards">
+    {% for c in intro.cards %}
+    <div class="tcard">
+      <span class="corner"></span>
+      <div class="lab">{{ c.label }}</div>
+      <div class="ttl">{{ c.title }}</div>
+      <div class="txt">{{ c.text }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="h2">{{ intro.recap_title }}</div>
+  <div class="recap">
+    {% for c in intro.recap %}
+    <div class="col">
+      <div class="lab">{{ c.label }}</div>
+      <div class="txt">
+        {% for p in c.paras %}<p>{{ p }}</p>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{# ---------- pages 3 a 7: une par semaine ---------- #}
+{% for w in weeks %}
+<section class="page week">
+  {{ page_head(student, plan_label, loop.index + 2) }}
+
+  <div class="banner">
+    <span class="wk-label">{{ w.label }}</span>
+    <span class="wk-title">{{ w.title }}</span>
+    <span class="wk-dates">{{ w.dates }}</span>
+  </div>
+
+  <div class="card">
+    {% for d in w.days %}
+    <div class="day">
+      <div>
+        <div class="d-num">{{ d.num }}</div>
+        <div class="d-dow">{{ d.dow }}</div>
+        <div class="d-box"></div>
+      </div>
+      <div>
+        {% for t in d.tasks %}
+        <div class="task">
+          <span class="tk">{{ t.track }}</span>
+          <span class="tx">{{ t.text }}</span>
+          <span class="du">{{ t.dur }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+{# ---------- pages 8 a 10: reference vocabulaire ---------- #}
+{% for v in vocab %}
+<section class="page vocab">
+  {# couverture 1, methode 2, puis les semaines: le compte doit suivre le
+     nombre reel de semaines, pas une valeur fixe #}
+  {{ page_head(student, v.header | default(plan_label), 2 + weeks | length + loop.index) }}
+
+  <div class="h1">{{ v.title }}</div>
+  <div class="accent"></div>
+
+  <div class="body{% if not v.note %} no-note{% endif %}">
+    {% if v.note %}
+    <p class="note">{{ v.note }}</p>
+    {% endif %}
+
+    {% for s in v.sets %}
+    <div class="set">
+      <div class="set-label">{{ s.label }}</div>
+      {% for r in s.rows %}
+      <div class="row">
+        <span class="w">{{ r.word }}</span>
+        <span class="p">{{ r.pos }}</span>
+        <span class="g">{{ r.gloss }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+</body>
+</html>

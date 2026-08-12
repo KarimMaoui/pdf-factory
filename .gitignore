@@ -1,0 +1,11 @@
+# sorties regenerables: on ne versionne pas ce que build.py reconstruit
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# systeme
+.DS_Store
+Thumbs.db
+desktop.ini
